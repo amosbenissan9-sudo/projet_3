@@ -1,0 +1,1184 @@
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --black: #171317;
+    --black-soft: #40353a;
+
+    --pink: #c75b79;
+    --pink-dark: #963d59;
+
+    --white-glass: rgba(255, 255, 255, 0.68);
+    --white-glass-strong: rgba(255, 255, 255, 0.82);
+
+    --glass-border: rgba(255, 255, 255, 0.90);
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    color: var(--black);
+
+    font-family: "DM Sans", sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff8fa 0%,
+            #f8e8ee 45%,
+            #fff4f7 100%
+        );
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   LUMIÈRES DU FOND
+========================================================= */
+
+.glow {
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.35;
+
+    pointer-events: none;
+}
+
+
+.glow-1 {
+
+    background: #f3a4b9;
+
+    left: -150px;
+    top: -120px;
+
+    animation: glowMove1 12s ease-in-out infinite alternate;
+}
+
+
+.glow-2 {
+
+    background: #d8b3ed;
+
+    right: -150px;
+    bottom: -150px;
+
+    animation: glowMove2 14s ease-in-out infinite alternate;
+}
+
+
+.glow-3 {
+
+    background: #ffd9e4;
+
+    left: 50%;
+    top: 40%;
+
+    transform: translate(-50%, -50%);
+
+    animation: glowMove3 10s ease-in-out infinite alternate;
+}
+
+
+@keyframes glowMove1 {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(80px, 50px);
+    }
+
+}
+
+
+@keyframes glowMove2 {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-70px, -60px);
+    }
+
+}
+
+
+@keyframes glowMove3 {
+
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+}
+
+
+/* =========================================================
+   PÉTALES
+========================================================= */
+
+.petals {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+.petal {
+
+    position: absolute;
+
+    top: -40px;
+
+    width: 13px;
+    height: 18px;
+
+    border-radius:
+        100% 0 100% 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #efa8ba,
+            #c65a78
+        );
+
+    opacity: 0.6;
+
+    filter:
+        drop-shadow(
+            0 3px 5px rgba(100, 30, 50, 0.15)
+        );
+
+    animation:
+        fall linear infinite;
+}
+
+
+@keyframes fall {
+
+    0% {
+
+        transform:
+            translate3d(0, -50px, 0)
+            rotate(0deg);
+    }
+
+
+    25% {
+
+        transform:
+            translate3d(45px, 25vh, 0)
+            rotate(90deg);
+    }
+
+
+    50% {
+
+        transform:
+            translate3d(-40px, 50vh, 0)
+            rotate(180deg);
+    }
+
+
+    75% {
+
+        transform:
+            translate3d(50px, 75vh, 0)
+            rotate(270deg);
+    }
+
+
+    100% {
+
+        transform:
+            translate3d(-30px, 110vh, 0)
+            rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   APPLICATION
+========================================================= */
+
+.app {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+    height: 100vh;
+}
+
+
+/* =========================================================
+   ÉCRANS
+========================================================= */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(.22, 1, .36, 1);
+}
+
+
+.hidden {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        scale(0.94)
+        translateY(15px);
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro-screen {
+
+    flex-direction: column;
+}
+
+
+.small-intro {
+
+    margin-bottom: 30px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.35rem;
+
+    font-style: italic;
+
+    color: var(--black-soft);
+
+    opacity: 0.75;
+}
+
+
+/* =========================================================
+   BOUTON COEUR
+========================================================= */
+
+.heart-button {
+
+    width: 125px;
+    height: 125px;
+
+    border: 1px solid rgba(255,255,255,0.95);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 4rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.50),
+            rgba(199,91,121,0.85)
+        );
+
+    backdrop-filter:
+        blur(20px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        blur(20px)
+        saturate(160%);
+
+    box-shadow:
+
+        0 25px 70px
+        rgba(120, 40, 65, 0.25),
+
+        inset 0 2px 3px
+        rgba(255,255,255,0.95);
+
+    transition:
+        transform 0.45s cubic-bezier(.34,1.56,.64,1),
+        box-shadow 0.4s ease;
+}
+
+
+.heart-button:hover {
+
+    transform:
+        scale(1.10)
+        rotate(-5deg);
+
+    box-shadow:
+
+        0 35px 90px
+        rgba(120,40,65,0.35),
+
+        inset 0 2px 4px white;
+}
+
+
+.heart-button:active {
+
+    transform:
+        scale(0.93);
+}
+
+
+.heart-button.opening {
+
+    animation:
+        openHeart 0.7s forwards;
+}
+
+
+@keyframes openHeart {
+
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.25) rotate(-8deg);
+    }
+
+    100% {
+        transform:
+            scale(0)
+            rotate(25deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+.click-hint {
+
+    margin-top: 22px;
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    color: var(--black-soft);
+
+    opacity: 0.45;
+}
+
+
+/* =========================================================
+   ZONE DES CARTES
+========================================================= */
+
+.cards-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   PILE
+========================================================= */
+
+.card-stack {
+
+    position: relative;
+
+    width: min(350px, 84vw);
+
+    height: 450px;
+
+    perspective: 1400px;
+}
+
+
+/* =========================================================
+   🫧 LIQUID GLASS CARD
+========================================================= */
+
+.card {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    border-radius: 32px;
+
+    /*
+       ------------------------------------------------
+       LE LIQUID GLASS
+       ------------------------------------------------
+    */
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.76),
+            rgba(255,255,255,0.48)
+        );
+
+
+    /*
+       Le décor derrière est visible,
+       mais le verre est suffisamment lumineux
+       pour garder le texte noir lisible.
+    */
+
+    backdrop-filter:
+
+        blur(24px)
+        saturate(180%)
+        contrast(105%);
+
+    -webkit-backdrop-filter:
+
+        blur(24px)
+        saturate(180%)
+        contrast(105%);
+
+
+    /*
+       Bord du verre
+    */
+
+    border:
+        1px solid
+        rgba(255,255,255,0.95);
+
+
+    /*
+       Profondeur
+    */
+
+    box-shadow:
+
+        0 30px 80px
+        rgba(50,20,30,0.16),
+
+        0 8px 25px
+        rgba(50,20,30,0.08),
+
+        inset 0 1px 2px
+        rgba(255,255,255,1),
+
+        inset 0 -1px 2px
+        rgba(255,255,255,0.35);
+
+
+    transform-style: preserve-3d;
+
+    will-change: transform;
+
+    transition:
+
+        transform
+        0.65s
+        cubic-bezier(.22,1,.36,1),
+
+        opacity
+        0.55s ease,
+
+        box-shadow
+        0.35s ease;
+}
+
+
+/* =========================================================
+   REFLET LIQUID GLASS QUI SUIT LA SOURIS
+========================================================= */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    left:
+        var(--mouse-x, 50%);
+
+    top:
+        var(--mouse-y, 50%);
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.75) 0%,
+            rgba(255,255,255,0.35) 25%,
+            rgba(255,255,255,0.08) 50%,
+            transparent 72%
+        );
+
+    filter:
+        blur(18px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease;
+}
+
+
+.card:hover::before {
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   REFLET SUPÉRIEUR
+========================================================= */
+
+.card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 7%;
+
+    width: 86%;
+    height: 45%;
+
+    border-radius:
+        0 0 50% 50%;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.40),
+            rgba(255,255,255,0.05),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTENU
+========================================================= */
+
+.card-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    height: 100%;
+
+    padding: 38px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    color: var(--black);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.15s ease-out;
+}
+
+
+/* =========================================================
+   NUMÉRO
+========================================================= */
+
+.card-number {
+
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    font-size: 0.68rem;
+
+    font-weight: 500;
+
+    letter-spacing: 0.25em;
+
+    color:
+        rgba(23,19,23,0.50);
+}
+
+
+/* =========================================================
+   TITRE
+========================================================= */
+
+.card-title {
+
+    margin-top: 38px;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(2.4rem, 8vw, 3.4rem);
+
+    line-height: 1.05;
+
+    font-weight: 400;
+
+    color: #111;
+
+    text-shadow:
+        0 1px 2px
+        rgba(255,255,255,0.65);
+}
+
+
+/* =========================================================
+   TEXTE
+========================================================= */
+
+.card-text {
+
+    margin-top: 20px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.38rem;
+
+    line-height: 1.4;
+
+    font-weight: 500;
+
+    color: #171317;
+
+    text-shadow:
+        0 1px 2px
+        rgba(255,255,255,0.65);
+}
+
+
+/* =========================================================
+   COEUR
+========================================================= */
+
+.card-heart {
+
+    margin-top: auto;
+
+    align-self: center;
+
+    font-size: 1.6rem;
+
+    color: #171317;
+
+    opacity: 0.65;
+
+    transition:
+        transform 0.4s
+        cubic-bezier(.34,1.56,.64,1);
+}
+
+
+.card:hover .card-heart {
+
+    transform:
+        translateY(-6px)
+        scale(1.2);
+}
+
+
+/* =========================================================
+   PETITE ANIMATION HOVER
+========================================================= */
+
+.card:hover {
+
+    box-shadow:
+
+        0 35px 90px
+        rgba(50,20,30,0.20),
+
+        0 10px 30px
+        rgba(50,20,30,0.10),
+
+        inset 0 1px 3px
+        rgba(255,255,255,1);
+}
+
+
+/* =========================================================
+   CARTE QUI PART
+========================================================= */
+
+.card.exit {
+
+    transform:
+        translateX(180px)
+        translateY(-80px)
+        rotate(18deg)
+        scale(0.9) !important;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   INDICATION
+========================================================= */
+
+.card-hint {
+
+    margin-top: 28px;
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+
+    color: var(--black-soft);
+
+    opacity: 0.45;
+
+    transition:
+        opacity 0.4s ease;
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question {
+
+    margin-top: 30px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+
+        opacity
+        0.8s ease,
+
+        transform
+        0.8s cubic-bezier(.22,1,.36,1);
+}
+
+
+.question.visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+.question h2 {
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size: 3rem;
+
+    font-weight: 400;
+
+    color: var(--pink-dark);
+}
+
+
+.question p {
+
+    margin-top: 4px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.3rem;
+
+    color: var(--black-soft);
+}
+
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+.answer-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+
+.answer-button {
+
+    padding:
+        11px
+        26px;
+
+    border-radius: 999px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.9);
+
+    cursor: pointer;
+
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    font-size: 0.85rem;
+
+    backdrop-filter:
+        blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    transition:
+
+        transform
+        0.3s
+        cubic-bezier(.34,1.56,.64,1),
+
+        box-shadow
+        0.3s ease;
+}
+
+
+.answer-button:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.05);
+
+    box-shadow:
+        0 12px 30px
+        rgba(70,30,45,0.18);
+}
+
+
+.yes-button {
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b84e6e,
+            #d9849b
+        );
+}
+
+
+.no-button {
+
+    color: #3c2930;
+
+    background:
+        rgba(255,255,255,0.60);
+}
+
+
+/* =========================================================
+   RÉSULTATS
+========================================================= */
+
+.result-screen {
+
+    flex-direction: column;
+}
+
+
+.result-card {
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    animation:
+        resultAppear
+        0.9s
+        cubic-bezier(.22,1,.36,1);
+}
+
+
+.result-card.active {
+
+    display: flex;
+}
+
+
+.result-card img {
+
+    width:
+        min(390px, 82vw);
+
+    max-height: 55vh;
+
+    object-fit: contain;
+
+    border-radius: 28px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.9);
+
+    box-shadow:
+
+        0 30px 80px
+        rgba(50,20,30,0.18);
+}
+
+
+.result-card h1 {
+
+    margin-top: 25px;
+
+    font-family:
+        "Great Vibes",
+        cursive;
+
+    font-size:
+        clamp(2.5rem, 8vw, 3.8rem);
+
+    font-weight: 400;
+
+    color: var(--pink-dark);
+}
+
+
+.result-card p {
+
+    margin-top: 5px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 1.3rem;
+
+    font-style: italic;
+
+    color: var(--black-soft);
+
+    opacity: 0.75;
+}
+
+
+@keyframes resultAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.82)
+            translateY(30px);
+    }
+
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .card-stack {
+
+        width: 290px;
+
+        height: 400px;
+    }
+
+
+    .card-content {
+
+        padding: 30px;
+    }
+
+
+    .card-title {
+
+        font-size: 2.7rem;
+    }
+
+
+    .card-text {
+
+        font-size: 1.2rem;
+    }
+
+
+    .heart-button {
+
+        width: 105px;
+        height: 105px;
+
+        font-size: 3.3rem;
+    }
+
+}
+
+
+/* =========================================================
+   RÉDUCTION DES ANIMATIONS
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            0.01ms !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+
+}

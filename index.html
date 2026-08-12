@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pour toi ♡</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         FOND
+    =================================================== -->
+
+    <div class="background">
+
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+
+        <!-- Les pétales sont derrière les cartes -->
+        <div class="petals" id="petals"></div>
+
+    </div>
+
+
+    <!-- ==================================================
+         CONTENU PRINCIPAL
+    =================================================== -->
+
+    <main class="app">
+
+
+        <!-- ==================================================
+             INTRODUCTION
+        =================================================== -->
+
+        <section class="screen intro-screen" id="introScreen">
+
+            <p class="small-intro">
+                J'ai quelque chose à te montrer...
+            </p>
+
+            <button class="heart-button" id="heartButton">
+                ♡
+            </button>
+
+            <p class="click-hint">
+                clique ici
+            </p>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CARTES
+        =================================================== -->
+
+        <section class="screen cards-screen hidden" id="cardsScreen">
+
+            <div class="cards-area">
+
+                <!-- Les cartes seront créées en JavaScript -->
+                <div class="card-stack" id="cardStack"></div>
+
+                <p class="card-hint" id="cardHint">
+                    clique sur la carte pour continuer
+                </p>
+
+
+                <!-- ==================================================
+                     QUESTION FINALE
+                =================================================== -->
+
+                <div class="question" id="question">
+
+                    <h2>
+                        Alors...
+                    </h2>
+
+                    <p>
+                        est-ce que tu voudrais sortir avec moi ?
+                    </p>
+
+
+                    <div class="answer-buttons">
+
+                        <button
+                            class="answer-button yes-button"
+                            id="yesButton"
+                        >
+                            Oui ♡
+                        </button>
+
+
+                        <button
+                            class="answer-button no-button"
+                            id="noButton"
+                        >
+                            Non
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             RÉSULTAT
+        =================================================== -->
+
+        <section class="screen result-screen hidden" id="resultScreen">
+
+
+            <!-- =========================
+                 OUI
+            ========================== -->
+
+            <div class="result-card" id="yesResult">
+
+                <img
+                    src="img-oui.png"
+                    alt="Réaction heureuse"
+                >
+
+                <h1>
+                    Tu viens de faire ma journée ♡
+                </h1>
+
+                <p>
+                    J'avoue... j'espérais vraiment cette réponse.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 NON
+            ========================== -->
+
+            <div class="result-card" id="noResult">
+
+                <img
+                    src="img-non.png"
+                    alt="Réaction triste"
+                >
+
+                <h1>
+                    Ah... d'accord 😭
+                </h1>
+
+                <p>
+                    Merci quand même d'avoir été honnête.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
